@@ -41,9 +41,9 @@ public class MovieController {
     }
 
     @GetMapping("/imbd/{id}")
-    public ResponseEntity<Optional<Movie>> getMovieByImbd(@PathVariable String id){
-        Optional<Movie> movie = movieService.movieByImbdId(id);
-        if(movie.isPresent()){
+    public ResponseEntity<Movie> getMovieByImbd(@PathVariable String id){
+        Movie movie = movieService.movieByImbdId(id);
+        if(movie!=null){
             return new ResponseEntity<>(movie,HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

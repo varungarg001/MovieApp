@@ -26,7 +26,7 @@ public class Movie {
 
     private String title;
 
-    private String releasedDate;
+    private String releaseDate;
 
     private String trailerLink;
 

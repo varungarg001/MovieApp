@@ -24,7 +24,8 @@ public class MovieService {
         return movieRepo.findAll().stream().filter(x -> (x.getId().equals(id))).findFirst();
     }
 
-    public Optional<Movie> movieByImbdId(String id){
-        return movieRepo.findAll().stream().filter(x -> x.getImdbId().equals(id)).findFirst();
+    public Movie movieByImbdId(String id){
+        Optional<Movie> first = movieRepo.findAll().stream().filter(x -> x.getImdbId().equals(id)).findFirst();
+        return first.orElse(null);
     }
 }
